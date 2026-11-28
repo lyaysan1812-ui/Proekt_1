@@ -7,145 +7,309 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f4f1ea;
-      --card: #fffdf8;
-      --ink: #1f2430;
-      --muted: #5c6472;
-      --line: #e4ddd0;
-      --accent: #2f6f4e;
-      --accent-soft: #e7f3ec;
+      --bg: #efe7d8;
+      --ink: #1c1915;
+      --muted: #5e564c;
+      --card: rgba(255, 251, 244, 0.86);
+      --line: rgba(48, 36, 22, 0.1);
+      --forest: #1f6b4a;
+      --forest-deep: #144832;
+      --amber: #c46a1a;
+      --shadow: 0 18px 40px rgba(62, 42, 18, 0.08);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--bg);
+      min-height: 100vh;
       color: var(--ink);
-      line-height: 1.5;
+      font-family: "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(196, 106, 26, 0.18), transparent 28%),
+        radial-gradient(circle at 90% 0%, rgba(31, 107, 74, 0.16), transparent 32%),
+        linear-gradient(180deg, #f7f1e6 0%, var(--bg) 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(28, 25, 21, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(28, 25, 21, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
     }
 
     main {
-      max-width: 720px;
+      position: relative;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 48px 20px 72px;
+      padding: 56px 20px 80px;
+    }
+
+    header {
+      margin-bottom: 28px;
+      animation: rise 0.7s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--forest-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--amber);
+      animation: grow 0.8s 0.15s ease both;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: 2.1rem;
-      line-height: 1.2;
+      margin: 0 0 10px;
+      max-width: 12ch;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 0.95;
       font-weight: 700;
+      letter-spacing: -0.03em;
     }
 
     .lead {
-      margin: 0 0 32px;
+      max-width: 46ch;
+      margin: 0;
       color: var(--muted);
-      font-family: "Segoe UI", sans-serif;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     section {
+      margin-bottom: 18px;
+      padding: 22px;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px 24px 8px;
-      margin-bottom: 20px;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      animation: rise 0.75s ease both;
+    }
+
+    section:nth-of-type(1) { animation-delay: 0.12s; }
+    section:nth-of-type(2) { animation-delay: 0.24s; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
     }
 
     h2 {
-      margin: 0 0 12px;
-      font-size: 1.25rem;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+    }
+
+    .count {
+      color: var(--amber);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     ol {
+      list-style: none;
       margin: 0;
-      padding: 0 0 8px 1.3rem;
+      padding: 0;
     }
 
     li {
-      margin: 0 0 16px;
-      padding-left: 6px;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      margin: 0;
+      padding: 14px 8px;
+      border-top: 1px solid var(--line);
+      border-radius: 14px;
+      animation: rise 0.6s ease both;
+      transition: background 0.25s ease, transform 0.25s ease;
     }
 
-    li strong {
+    li:hover {
+      background: rgba(255, 255, 255, 0.72);
+      transform: translateX(6px);
+    }
+
+    section:nth-of-type(1) li:nth-child(1) { animation-delay: 0.28s; }
+    section:nth-of-type(1) li:nth-child(2) { animation-delay: 0.36s; }
+    section:nth-of-type(1) li:nth-child(3) { animation-delay: 0.44s; }
+    section:nth-of-type(1) li:nth-child(4) { animation-delay: 0.52s; }
+    section:nth-of-type(1) li:nth-child(5) { animation-delay: 0.6s; }
+    section:nth-of-type(2) li:nth-child(1) { animation-delay: 0.4s; }
+    section:nth-of-type(2) li:nth-child(2) { animation-delay: 0.48s; }
+    section:nth-of-type(2) li:nth-child(3) { animation-delay: 0.56s; }
+
+    .num {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #e7f3ec;
+      color: var(--forest-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .stories .num {
+      background: #f8ead8;
+      color: #8a4510;
+    }
+
+    li:hover .num {
+      transform: rotate(-8deg) scale(1.06);
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .stories li:hover .num {
+      background: var(--amber);
+    }
+
+    strong {
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
+      font-size: 1.02rem;
     }
 
-    li span {
+    span {
       display: block;
       color: var(--muted);
-      font-family: "Segoe UI", sans-serif;
       font-size: 0.95rem;
+      line-height: 1.45;
     }
 
-    .stories li::marker {
-      color: var(--accent);
-      font-weight: 700;
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .tag {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-family: "Segoe UI", sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.02em;
+    @keyframes grow {
+      from { transform: scaleX(0); transform-origin: left; }
+      to { transform: scaleX(1); transform-origin: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 560px) {
+      main { padding-top: 36px; }
+      li { grid-template-columns: 36px 1fr; }
+      .num { width: 36px; height: 36px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>Генератор идей для постов</h1>
-    <p class="lead">Для экспертов-репетиторов по математике: идеи, которые можно снять и выложить на этой неделе.</p>
+    <header>
+      <div class="eyebrow">Математика · эта неделя</div>
+      <h1>Генератор идей для постов</h1>
+      <p class="lead">Для экспертов-репетиторов по математике: идеи, которые можно снять и выложить на этой неделе.</p>
+    </header>
 
     <section>
-      <span class="tag">Посты</span>
-      <h2>5 идей постов</h2>
+      <div class="section-head">
+        <h2>5 идей постов</h2>
+        <span class="count">Лента</span>
+      </div>
       <ol>
         <li>
-          <strong>Ошибка, которая съедает баллы</strong>
-          <span>Разберите одну типичную ошибку в уравнении: куда пропадает знак «минус» при переносе. Покажите неверное решение и исправленное рядом.</span>
+          <div class="num">1</div>
+          <div>
+            <strong>Ошибка, которая съедает баллы</strong>
+            <span>Разберите одну типичную ошибку в уравнении: куда пропадает знак «минус» при переносе. Покажите неверное решение и исправленное рядом.</span>
+          </div>
         </li>
         <li>
-          <strong>Дроби без зубрёжки</strong>
-          <span>Три бытовых сравнения — пицца, сдача в магазине и линейка — и одно правило, которое после них становится очевидным.</span>
+          <div class="num">2</div>
+          <div>
+            <strong>Дроби без зубрёжки</strong>
+            <span>Три бытовых сравнения — пицца, сдача в магазине и линейка — и одно правило, которое после них становится очевидным.</span>
+          </div>
         </li>
         <li>
-          <strong>Контрольная за 20 минут в день</strong>
-          <span>Короткий чек-лист на неделю: что повторять по понедельникам, средам и пятницам, чтобы не учить всё в последний вечер.</span>
+          <div class="num">3</div>
+          <div>
+            <strong>Контрольная за 20 минут в день</strong>
+            <span>Короткий чек-лист на неделю: что повторять по понедельникам, средам и пятницам, чтобы не учить всё в последний вечер.</span>
+          </div>
         </li>
         <li>
-          <strong>С тройки к уверенной четвёрке</strong>
-          <span>История ученика без имён и оценочных ярлыков: какой один приём в решении задач изменил результат за месяц.</span>
+          <div class="num">4</div>
+          <div>
+            <strong>С тройки к уверенной четвёрке</strong>
+            <span>История ученика без имён и оценочных ярлыков: какой один приём в решении задач изменил результат за месяц.</span>
+          </div>
         </li>
         <li>
-          <strong>«Мне математика не дана»</strong>
-          <span>Разберите миф: обычно мешает не «отсутствие способностей», а пропуск одной базовой темы. Предложите, с чего начать заново.</span>
+          <div class="num">5</div>
+          <div>
+            <strong>«Мне математика не дана»</strong>
+            <span>Разберите миф: обычно мешает не «отсутствие способностей», а пропуск одной базовой темы. Предложите, с чего начать заново.</span>
+          </div>
         </li>
       </ol>
     </section>
 
     <section class="stories">
-      <span class="tag">Сториз</span>
-      <h2>3 идеи сториз на эту неделю</h2>
+      <div class="section-head">
+        <h2>3 идеи сториз на эту неделю</h2>
+        <span class="count">Сториз</span>
+      </div>
       <ol>
         <li>
-          <strong>Понедельник — опрос</strong>
-          <span>«Что сейчас сложнее: уравнения, дроби или геометрия?» Стикер с опросом и обещание разобрать тему-победителя.</span>
+          <div class="num">1</div>
+          <div>
+            <strong>Понедельник — опрос</strong>
+            <span>«Что сейчас сложнее: уравнения, дроби или геометрия?» Стикер с опросом и обещание разобрать тему-победителя.</span>
+          </div>
         </li>
         <li>
-          <strong>Среда — одна задача, два способа</strong>
-          <span>Кадр «длинное решение» и кадр «короткий приём». В конце — вопрос: какой способ ближе ученику.</span>
+          <div class="num">2</div>
+          <div>
+            <strong>Среда — одна задача, два способа</strong>
+            <span>Кадр «длинное решение» и кадр «короткий приём». В конце — вопрос: какой способ ближе ученику.</span>
+          </div>
         </li>
         <li>
-          <strong>Пятница — вопрос дня</strong>
-          <span>«Сколько будет 0,1 + 0,2?» Пауза на ответ, затем короткий разбор, почему калькулятор показывает 0,30000000000000004 и что писать в тетради.</span>
+          <div class="num">3</div>
+          <div>
+            <strong>Пятница — вопрос дня</strong>
+            <span>«Сколько будет 0,1 + 0,2?» Пауза на ответ, затем короткий разбор, почему калькулятор показывает 0,30000000000000004 и что писать в тетради.</span>
+          </div>
         </li>
       </ol>
     </section>
