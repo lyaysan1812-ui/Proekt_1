@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор идей для постов</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f1ea;
+      --card: #fffdf8;
+      --ink: #1f2430;
+      --muted: #5c6472;
+      --line: #e4ddd0;
+      --accent: #2f6f4e;
+      --accent-soft: #e7f3ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.1rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      font-family: "Segoe UI", sans-serif;
+      font-size: 1rem;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 24px 8px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+
+    ol {
+      margin: 0;
+      padding: 0 0 8px 1.3rem;
+    }
+
+    li {
+      margin: 0 0 16px;
+      padding-left: 6px;
+    }
+
+    li strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    li span {
+      display: block;
+      color: var(--muted);
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .stories li::marker {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Генератор идей для постов</h1>
+    <p class="lead">Для экспертов-репетиторов по математике: идеи, которые можно снять и выложить на этой неделе.</p>
+
+    <section>
+      <span class="tag">Посты</span>
+      <h2>5 идей постов</h2>
+      <ol>
+        <li>
+          <strong>Ошибка, которая съедает баллы</strong>
+          <span>Разберите одну типичную ошибку в уравнении: куда пропадает знак «минус» при переносе. Покажите неверное решение и исправленное рядом.</span>
+        </li>
+        <li>
+          <strong>Дроби без зубрёжки</strong>
+          <span>Три бытовых сравнения — пицца, сдача в магазине и линейка — и одно правило, которое после них становится очевидным.</span>
+        </li>
+        <li>
+          <strong>Контрольная за 20 минут в день</strong>
+          <span>Короткий чек-лист на неделю: что повторять по понедельникам, средам и пятницам, чтобы не учить всё в последний вечер.</span>
+        </li>
+        <li>
+          <strong>С тройки к уверенной четвёрке</strong>
+          <span>История ученика без имён и оценочных ярлыков: какой один приём в решении задач изменил результат за месяц.</span>
+        </li>
+        <li>
+          <strong>«Мне математика не дана»</strong>
+          <span>Разберите миф: обычно мешает не «отсутствие способностей», а пропуск одной базовой темы. Предложите, с чего начать заново.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="stories">
+      <span class="tag">Сториз</span>
+      <h2>3 идеи сториз на эту неделю</h2>
+      <ol>
+        <li>
+          <strong>Понедельник — опрос</strong>
+          <span>«Что сейчас сложнее: уравнения, дроби или геометрия?» Стикер с опросом и обещание разобрать тему-победителя.</span>
+        </li>
+        <li>
+          <strong>Среда — одна задача, два способа</strong>
+          <span>Кадр «длинное решение» и кадр «короткий приём». В конце — вопрос: какой способ ближе ученику.</span>
+        </li>
+        <li>
+          <strong>Пятница — вопрос дня</strong>
+          <span>«Сколько будет 0,1 + 0,2?» Пауза на ответ, затем короткий разбор, почему калькулятор показывает 0,30000000000000004 и что писать в тетради.</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
